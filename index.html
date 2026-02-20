@@ -1,0 +1,557 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.2">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">import { useState, useEffect } from "react";</p>
+<p class="p2"><br></p>
+<p class="p1">const TH = {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>light: { bg: "#f8fafc", bg2: "#fff", tx: "#0f172a", tx2: "#475569", tx3: "#94a3b8", brd: "#e2e8f0", card: "#fff", cardSh: "0 1px 4px rgba(0,0,0,0.06)", accent: "#0ea5e9", accentG: "linear-gradient(135deg,#0ea5e9,#0284c7)", red: "#dc2626", redBg: "rgba(220,38,38,0.06)", green: "#10b981", greenBg: "#f0fdf4", greenBrd: "#bbf7d0", inputBg: "#fff", darkPanel: "linear-gradient(135deg,#0f172a,#1e293b)" },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>dark: { bg: "#0a0b10", bg2: "#13141f", tx: "#f1f5f9", tx2: "#94a3b8", tx3: "#64748b", brd: "#1e2030", card: "#181926", cardSh: "0 2px 12px rgba(0,0,0,0.3)", accent: "#38bdf8", accentG: "linear-gradient(135deg,#38bdf8,#0ea5e9)", red: "#f87171", redBg: "rgba(248,113,113,0.1)", green: "#34d399", greenBg: "#071a0e", greenBrd: "#166534", inputBg: "#181926", darkPanel: "linear-gradient(135deg,#1a1b2e,#0f1020)" }</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">const fmt = n =&gt; "$" + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");</p>
+<p class="p2"><br></p>
+<p class="p1">const AnimNum = ({ val, dur = 1400 }) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const [d, setD] = useState(0);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>useEffect(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let s = 0; const end = Math.round(val);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (!end) { setD(0); return; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const step = Math.max(1, Math.floor(end / 50));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const iv = setInterval(() =&gt; { s += step; if (s &gt;= end) { setD(end); clearInterval(iv); } else setD(s); }, dur / 50);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return () =&gt; clearInterval(iv);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}, [val]);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return &lt;span&gt;{fmt(d)}&lt;/span&gt;;</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">const Wrap = ({ children, t, step, total, dark, toggleDark, onBack, showBack }) =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div style={{ minHeight: "100vh", background: t.bg, padding: "0 16px 40px", fontFamily: "-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif", transition: "background 0.3s" }}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div style={{ maxWidth: 540, margin: "0 auto" }}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "16px 0 8px" }}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style={{ display: "flex", alignItems: "center", gap: 12 }}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{showBack &amp;&amp; &lt;button onClick={onBack} style={{ background: "none", border: "none", cursor: "pointer", fontSize: 18, color: t.tx3, padding: "4px 8px", borderRadius: 6 }}&gt;←&lt;/button&gt;}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span style={{ fontSize: 11, fontWeight: 700, letterSpacing: 2, color: t.accent, textTransform: "uppercase" }}&gt;Ventas y Marketing Dental&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button onClick={toggleDark} style={{ background: "none", border: `1px solid ${t.brd}`, borderRadius: 8, padding: "6px 10px", cursor: "pointer", fontSize: 14, color: t.tx2 }}&gt;{dark ? "☀️" : "🌙"}&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{step &gt; 0 &amp;&amp; step &lt;= total &amp;&amp; (</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style={{ marginBottom: 24 }}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div style={{ display: "flex", gap: 4 }}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{[...Array(total)].map((_, i) =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div key={i} style={{ flex: 1, height: 4, borderRadius: 2, background: i &lt; step ? t.accent : t.brd, transition: "background 0.4s" }} /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>))}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div style={{ textAlign: "right", fontSize: 11, color: t.tx3, marginTop: 4 }}&gt;{step} de {total}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>)}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{children}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">);</p>
+<p class="p2"><br></p>
+<p class="p1">const Btn = ({ children, onClick, t, disabled, full = true, secondary, green, href }) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const s = { width: full ? "100%" : "auto", background: disabled ? t.brd : green ? "#25D366" : secondary ? "transparent" : t.accentG, color: disabled ? t.tx3 : secondary ? t.accent : "#fff", border: secondary ? `2px solid ${t.accent}` : "none", padding: "16px 32px", borderRadius: 12, fontSize: 16, fontWeight: 700, cursor: disabled ? "default" : "pointer", boxShadow: disabled || secondary ? "none" : green ? "0 4px 16px rgba(37,211,102,0.25)" : "0 4px 16px rgba(14,165,233,0.25)", transition: "all 0.2s", marginTop: 8, textDecoration: "none", display: "block", textAlign: "center" };</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (href) return &lt;a href={href} target="_blank" rel="noopener noreferrer" style={s}&gt;{children}&lt;/a&gt;;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return &lt;button onClick={onClick} disabled={disabled} style={s} onMouseOver={e =&gt; !disabled &amp;&amp; (e.target.style.transform = "translateY(-2px)")} onMouseOut={e =&gt; e.target.style.transform = "translateY(0)"}&gt;{children}&lt;/button&gt;;</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">const Card = ({ children, t, style = {} }) =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div style={{ background: t.card, borderRadius: 16, padding: "28px", boxShadow: t.cardSh, border: `1px solid ${t.brd}`, marginBottom: 20, transition: "all 0.3s", ...style }}&gt;{children}&lt;/div&gt;</p>
+<p class="p1">);</p>
+<p class="p2"><br></p>
+<p class="p1">const Tip = ({ t, children }) =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div style={{ background: `${t.accent}12`, borderRadius: 10, padding: "10px 14px", marginBottom: 24, display: "inline-block" }}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;span style={{ fontSize: 13, color: t.accent, fontWeight: 600 }}&gt;💡 {children}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">);</p>
+<p class="p2"><br></p>
+<p class="p1">const MicroWin = ({ t, text }) =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div style={{ background: `${t.green}15`, borderRadius: 10, padding: "10px 14px", marginBottom: 20, textAlign: "center" }}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;span style={{ fontSize: 13, color: t.green, fontWeight: 700 }}&gt;✓ {text}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">);</p>
+<p class="p2"><br></p>
+<p class="p1">// ─── SCREEN 0: HOOK ───</p>
+<p class="p1">const S0 = ({ t, next }) =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div style={{ minHeight: "85vh", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", textAlign: "center", paddingTop: 40 }}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div style={{ width: 72, height: 72, borderRadius: "50%", background: t.accentG, display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 32px", boxShadow: "0 8px 32px rgba(14,165,233,0.2)" }}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span style={{ fontSize: 32 }}&gt;🦷&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h1 style={{ fontSize: 30, fontWeight: 800, color: t.tx, lineHeight: 1.2, margin: "0 0 16px" }}&gt;¿Cuánto dinero pierde tu clínica cada mes?&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p style={{ fontSize: 17, color: t.tx2, lineHeight: 1.6, margin: "0 0 8px" }}&gt;Descubre el costo real de no implementar el precobro.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p style={{ fontSize: 15, color: t.tx3, lineHeight: 1.6, margin: "0 0 16px", maxWidth: 440 }}&gt;Responde 5 preguntas sobre tu clínica y obtén un diagnóstico personalizado con la plata que estás dejando sobre la mesa para tu competencia hoy.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 32 }}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div style={{ display: "flex" }}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{["😁", "😊", "🙂"].map((e, i) =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div key={i} style={{ width: 28, height: 28, borderRadius: "50%", background: t.brd, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16, marginLeft: i &gt; 0 ? -8 : 0, border: `2px solid ${t.bg}`, position: "relative", zIndex: 3 - i }}&gt;{e}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>))}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span style={{ fontSize: 13, color: t.tx3 }}&gt;+120 clínicas ya lo calcularon&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;Btn t={t} onClick={next}&gt;Descubrir cuánto estoy perdiendo →&lt;/Btn&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p style={{ fontSize: 12, color: t.tx3, marginTop: 20 }}&gt;⏱ Menos de 2 minutos · 100% confidencial&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">);</p>
+<p class="p2"><br></p>
+<p class="p1">// ─── SCREEN 1: CONSULTAS ───</p>
+<p class="p1">const S1 = ({ d, setD, t, next }) =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h2 style={{ fontSize: 22, fontWeight: 800, color: t.tx, margin: "0 0 4px" }}&gt;¿Cuántas consultas agenda tu clínica al mes?&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p style={{ fontSize: 14, color: t.tx3, margin: "0 0 32px" }}&gt;Incluye todas las citas agendadas, lleguen o no.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div style={{ textAlign: "center", marginBottom: 32 }}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div style={{ fontSize: 64, fontWeight: 900, color: t.accent, lineHeight: 1 }}&gt;{d.consultas || 0}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div style={{ fontSize: 14, color: t.tx3, marginTop: 4 }}&gt;consultas / mes&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;input type="range" min={10} max={500} step={5} value={d.consultas || 80}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>onChange={e =&gt; setD({ ...d, consultas: Number(e.target.value) })}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>style={{ width: "100%", height: 8, borderRadius: 4, appearance: "none", background: `linear-gradient(to right, ${t.accent} ${((d.consultas || 80) - 10) / 490 * 100}%, ${t.brd} ${((d.consultas || 80) - 10) / 490 * 100}%)`, outline: "none", cursor: "pointer", marginBottom: 8 }} /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div style={{ display: "flex", justifyContent: "space-between", fontSize: 12, color: t.tx3 }}&gt;&lt;span&gt;10&lt;/span&gt;&lt;span&gt;500&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div style={{ marginTop: 32 }}&gt;&lt;Btn t={t} onClick={next}&gt;Siguiente →&lt;/Btn&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">);</p>
+<p class="p2"><br></p>
+<p class="p1">// ─── SCREEN 2: NO-SHOWS ───</p>
+<p class="p1">const Person = ({ active, onClick, t }) =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div onClick={onClick} style={{ cursor: "pointer", display: "flex", flexDirection: "column", alignItems: "center", gap: 3, transition: "all 0.3s", transform: active ? "scale(1.08)" : "scale(1)" }}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div style={{ width: 22, height: 22, borderRadius: "50%", background: active ? "#ef4444" : t.accent, opacity: active ? 1 : 0.2, transition: "all 0.3s" }} /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div style={{ width: 14, height: 26, borderRadius: "6px 6px 4px 4px", background: active ? "#ef4444" : t.accent, opacity: active ? 1 : 0.2, transition: "all 0.3s" }} /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">);</p>
+<p class="p2"><br></p>
+<p class="p1">const S2 = ({ d, setD, t, next }) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const ns = d.noshow || 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return (</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;MicroWin t={t} text="Perfecto, ya tenemos tu volumen de consultas" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h2 style={{ fontSize: 22, fontWeight: 800, color: t.tx, margin: "0 0 4px" }}&gt;De cada 10 pacientes agendados, ¿cuántos NO llegan?&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p style={{ fontSize: 14, color: t.tx3, margin: "0 0 8px" }}&gt;Toca para seleccionar cuántos fallan en un día promedio.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;Tip t={t}&gt;Típicamente entre 2 y 3 de cada 10 pacientes agendados no llegan&lt;/Tip&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div style={{ display: "flex", justifyContent: "center", gap: 12, marginBottom: 16, flexWrap: "wrap" }}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{[...Array(10)].map((_, i) =&gt; &lt;Person key={i} active={i &lt; ns} onClick={() =&gt; setD({ ...d, noshow: i + 1 === ns ? i : i + 1 })} t={t} /&gt;)}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div style={{ textAlign: "center", marginBottom: 32 }}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span style={{ fontSize: 40, fontWeight: 900, color: ns &gt; 0 ? "#ef4444" : t.tx3 }}&gt;{ns}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span style={{ fontSize: 18, color: t.tx2, marginLeft: 8 }}&gt;de cada 10 no llegan&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;Btn t={t} onClick={next} disabled={ns === 0}&gt;Siguiente →&lt;/Btn&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>);</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">// ─── SCREEN 3: TICKET ───</p>
+<p class="p1">const ranges = [</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ label: "Diagnósticos y limpiezas", min: 15000, max: 45000, avg: 30000, color: "#0ea5e9" },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ label: "Resinas, endodoncias", min: 50000, max: 200000, avg: 120000, color: "#f59e0b" },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ label: "Implantes, ortodoncia, prótesis", min: 250000, max: 1500000, avg: 500000, color: "#8b5cf6" }</p>
+<p class="p1">];</p>
+<p class="p2"><br></p>
+<p class="p1">const S3 = ({ d, setD, t, next }) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const v = d.ticket || 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const min = 5000, max = 2000000, step = 5000;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const pct = ((v - min) / (max - min)) * 100;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const zone = v &lt;= 45000 ? 0 : v &lt;= 200000 ? 1 : 2;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const zoneColors = ["#0ea5e9", "#f59e0b", "#8b5cf6"];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const zoneLabels = ["Diagnósticos y limpiezas", "Resinas y endodoncias", "Implantes, ortodoncia y prótesis"];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return (</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;MicroWin t={t} text="Bien, ya mapeamos tus no-shows" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h2 style={{ fontSize: 22, fontWeight: 800, color: t.tx, margin: "0 0 4px" }}&gt;¿Cuánto factura tu clínica por paciente que se sienta en el sillón?&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p style={{ fontSize: 14, color: t.tx3, margin: "0 0 32px" }}&gt;En promedio, considerando el mix real de tratamientos que haces.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div style={{ textAlign: "center", marginBottom: 8 }}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style={{ fontSize: 56, fontWeight: 900, color: zoneColors[zone], lineHeight: 1, transition: "color 0.3s" }}&gt;{v ? fmt(v) : "$0"}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style={{ fontSize: 13, color: t.tx3, marginTop: 6 }}&gt;CLP&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div style={{ display: "inline-block", background: `${zoneColors[zone]}18`, borderRadius: 8, padding: "6px 14px", margin: "12px auto 28px", textAlign: "center", width: "100%", boxSizing: "border-box", transition: "background 0.3s" }}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span style={{ fontSize: 13, fontWeight: 600, color: zoneColors[zone], transition: "color 0.3s" }}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{zone === 0 ? "📋" : zone === 1 ? "🦷" : "⭐"} {zoneLabels[zone]}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div style={{ position: "relative", marginBottom: 8, padding: "0 2px" }}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style={{ position: "absolute", top: 12, left: 0, right: 0, height: 8, borderRadius: 4, background: t.brd, zIndex: 0 }} /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style={{ position: "absolute", top: 12, left: 0, width: `${pct}%`, height: 8, borderRadius: 4, background: `linear-gradient(90deg, #0ea5e9, ${zoneColors[zone]})`, zIndex: 1, transition: "width 0.1s" }} /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;input type="range" min={min} max={max} step={step} value={v || min}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>onChange={e =&gt; setD({ ...d, ticket: Number(e.target.value) })}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>style={{ width: "100%", height: 32, appearance: "none", background: "transparent", position: "relative", zIndex: 2, cursor: "pointer", WebkitAppearance: "none" }} /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div style={{ display: "flex", justifyContent: "space-between", fontSize: 11, color: t.tx3, marginBottom: 6 }}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span&gt;$5.000&lt;/span&gt;&lt;span&gt;$2.000.000&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div style={{ display: "flex", justifyContent: "space-between", marginTop: 8, marginBottom: 28 }}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ranges.map((r, i) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const active = zone === i;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>return (</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div key={i} onClick={() =&gt; setD({ ...d, ticket: r.avg })}</p>
+<p class="p1"><span class="Apple-converted-space">              </span>style={{ flex: 1, textAlign: "center", padding: "10px 4px", borderRadius: 8, cursor: "pointer", background: active ? `${r.color}15` : "transparent", border: active ? `1.5px solid ${r.color}40` : "1.5px solid transparent", transition: "all 0.2s", margin: "0 3px" }}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div style={{ width: 8, height: 8, borderRadius: "50%", background: r.color, margin: "0 auto 6px" }} /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div style={{ fontSize: 11, color: active ? r.color : t.tx3, fontWeight: active ? 700 : 500, lineHeight: 1.3 }}&gt;{r.label}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div style={{ fontSize: 10, color: t.tx3, marginTop: 4 }}&gt;{fmt(r.min)}–{fmt(r.max)}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>})}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;Btn t={t} onClick={next} disabled={!v}&gt;Siguiente →&lt;/Btn&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>);</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">// ─── SCREEN 4: MINI-WIN ───</p>
+<p class="p1">const S4 = ({ d, t, next }) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const rev = d.consultas * d.ticket;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const lost = d.consultas * (d.noshow / 10) * d.ticket;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const lostPct = rev &gt; 0 ? Math.round((lost / rev) * 100) : 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const kept = rev - lost;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return (</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div style={{ minHeight: "60vh", display: "flex", flexDirection: "column", justifyContent: "center" }}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;Card t={t} style={{ textAlign: "center", padding: "36px 24px" }}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p style={{ fontSize: 14, color: t.tx2, margin: "0 0 4px" }}&gt;Con {d.consultas} consultas/mes a {fmt(d.ticket)} promedio&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p style={{ fontSize: 14, fontWeight: 700, color: t.tx, margin: "0 0 24px" }}&gt;Tu clínica mueve mensualmente&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style={{ fontSize: 40, fontWeight: 900, color: t.accent, marginBottom: 28 }}&gt;&lt;AnimNum val={rev} /&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>{/* VISUAL BAR */}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style={{ position: "relative", height: 48, borderRadius: 12, overflow: "hidden", background: t.brd, marginBottom: 12 }}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: `${100 - lostPct}%`, background: "linear-gradient(90deg, #22c55e, #16a34a)", borderRadius: "12px 0 0 12px", transition: "width 1.2s ease", display: "flex", alignItems: "center", justifyContent: "center" }}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span style={{ fontSize: 13, fontWeight: 700, color: "#fff", whiteSpace: "nowrap" }}&gt;Se queda: {fmt(kept)}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div style={{ position: "absolute", right: 0, top: 0, bottom: 0, width: `${lostPct}%`, background: "repeating-linear-gradient(45deg, #ef4444, #ef4444 8px, #dc2626 8px, #dc2626 16px)", display: "flex", alignItems: "center", justifyContent: "center", transition: "width 1.2s ease" }}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{lostPct &gt; 15 &amp;&amp; &lt;span style={{ fontSize: 13, fontWeight: 700, color: "#fff", whiteSpace: "nowrap" }}&gt;Se pierde 🔥&lt;/span&gt;}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style={{ display: "flex", justifyContent: "space-between", fontSize: 12, color: t.tx3, marginBottom: 20 }}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span&gt;💚 Ingreso real&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span&gt;🔥 {lostPct}% pérdida en no-shows&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>{/* BIG LOSS NUMBER */}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style={{ background: t.redBg, borderRadius: 16, padding: "24px 20px", border: `1px solid ${t.red}20` }}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p style={{ fontSize: 13, color: t.tx3, margin: "0 0 4px" }}&gt;Solo por no-shows, cada mes se te van&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div style={{ fontSize: 36, fontWeight: 900, color: t.red, margin: "4px 0 8px" }}&gt;&lt;AnimNum val={lost} /&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p style={{ fontSize: 13, color: t.tx3, margin: 0 }}&gt;Eso son &lt;strong style={{ color: t.red }}&gt;{Math.round(lost / d.ticket)} pacientes&lt;/strong&gt; que pagaste por atraer y nunca llegaron&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/Card&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p style={{ textAlign: "center", fontSize: 15, color: t.tx2, marginBottom: 24 }}&gt;Y eso es solo una parte. Todavía faltan los leads que se enfrían... 👇&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;Btn t={t} onClick={next}&gt;Ver el cuadro completo →&lt;/Btn&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>);</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">// ─── SCREEN 5: PRECOBRO ───</p>
+<p class="p1">const preOpts = [</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ val: "never", label: "Nunca lo hemos intentado", icon: "🔍", subs: ["No sabíamos que se podía hacer", "Nos da miedo perder pacientes", "No tenemos un proceso definido para eso"] },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ val: "failed", label: "Lo intentamos y lo dejamos", icon: "🔄", subs: ["Los pacientes se molestaron o rechazaron", "El equipo no se sentía cómodo pidiéndolo", "No vimos resultados y lo abandonamos"] },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ val: "friction", label: "Lo hacemos, pero con fricción", icon: "⚡", subs: ["Muchos piden descuento o reclaman", "Algunos agendan y no pagan al llegar", "El equipo no sabe manejar las objeciones"] }</p>
+<p class="p1">];</p>
+<p class="p2"><br></p>
+<p class="p1">const S5 = ({ d, setD, t, next }) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const sel = d.precobro;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return (</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;MicroWin t={t} text="Excelente, ya tenemos tus números financieros" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h2 style={{ fontSize: 22, fontWeight: 800, color: t.tx, margin: "0 0 4px" }}&gt;¿Tu clínica ha intentado precobrar la consulta?&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p style={{ fontSize: 14, color: t.tx3, margin: "0 0 24px" }}&gt;Selecciona la opción que mejor describe tu situación.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div style={{ display: "flex", flexDirection: "column", gap: 10, marginBottom: 20 }}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{preOpts.filter(o =&gt; !sel || sel === o.val).map(o =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div key={o.val}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div onClick={() =&gt; setD({ ...d, precobro: sel === o.val ? "" : o.val, precobroSub: "" })}</p>
+<p class="p1"><span class="Apple-converted-space">              </span>style={{ padding: "16px", borderRadius: 12, border: `2px solid ${sel === o.val ? t.accent : t.brd}`, background: sel === o.val ? `${t.accent}10` : t.card, cursor: "pointer", transition: "all 0.2s", display: "flex", alignItems: "center", gap: 12 }}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;span style={{ fontSize: 22 }}&gt;{o.icon}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;span style={{ fontSize: 15, fontWeight: 600, color: t.tx }}&gt;{o.label}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>{sel === o.val &amp;&amp; &lt;span style={{ marginLeft: "auto", fontSize: 12, color: t.tx3 }}&gt;✕ cambiar&lt;/span&gt;}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{sel === o.val &amp;&amp; (</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div style={{ marginTop: 10, display: "flex", flexDirection: "column", gap: 8 }}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p style={{ fontSize: 13, color: t.tx3, margin: "4px 0 2px", fontWeight: 600 }}&gt;¿Qué pasó exactamente?&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{o.subs.map((s, i) =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;div key={i} onClick={() =&gt; setD({ ...d, precobroSub: s })}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>style={{ padding: "14px 16px", borderRadius: 10, border: `2px solid ${d.precobroSub === s ? t.accent : t.brd}`, background: d.precobroSub === s ? `${t.accent}10` : t.card, cursor: "pointer", fontSize: 14, color: d.precobroSub === s ? t.tx : t.tx2, fontWeight: d.precobroSub === s ? 600 : 400, transition: "all 0.2s" }}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{s}</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>))}</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>)}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>))}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;Btn t={t} onClick={next} disabled={!sel || !d.precobroSub}&gt;Siguiente →&lt;/Btn&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>);</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">// ─── SCREEN 6: LEADS FRÍOS ───</p>
+<p class="p1">const S6 = ({ d, setD, t, next }) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const v = d.leadsFrios || 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return (</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;MicroWin t={t} text="Último dato — ya casi tienes tu diagnóstico" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h2 style={{ fontSize: 22, fontWeight: 800, color: t.tx, margin: "0 0 4px" }}&gt;¿Cuántos te dijeron "lo pienso" y no volvieron?&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p style={{ fontSize: 14, color: t.tx3, margin: "0 0 8px" }}&gt;Piensa en el último mes: pacientes que preguntaron pero nunca agendaron o desaparecieron.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;Tip t={t}&gt;La mayoría de clínicas reportan entre 8 y 15 leads fríos al mes&lt;/Tip&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div style={{ textAlign: "center", marginBottom: 20 }}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style={{ fontSize: 64, fontWeight: 900, color: v &gt; 0 ? "#f59e0b" : t.tx3, lineHeight: 1 }}&gt;{v}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style={{ fontSize: 14, color: t.tx3, marginTop: 4 }}&gt;pacientes perdidos el último mes&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div style={{ display: "flex", alignItems: "center", gap: 12, justifyContent: "center", marginBottom: 32 }}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button onClick={() =&gt; setD({ ...d, leadsFrios: Math.max(0, v - 1) })} style={{ width: 48, height: 48, borderRadius: 12, border: `2px solid ${t.brd}`, background: t.card, fontSize: 22, fontWeight: 700, color: t.tx, cursor: "pointer" }}&gt;−&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;input type="number" value={v || ""} onChange={e =&gt; setD({ ...d, leadsFrios: Math.max(0, Number(e.target.value)) })} placeholder="0"</p>
+<p class="p1"><span class="Apple-converted-space">          </span>style={{ width: 100, textAlign: "center", border: `2px solid ${t.brd}`, borderRadius: 12, padding: "12px", fontSize: 22, fontWeight: 800, color: t.tx, background: t.inputBg, outline: "none" }} /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button onClick={() =&gt; setD({ ...d, leadsFrios: v + 1 })} style={{ width: 48, height: 48, borderRadius: 12, border: `2px solid ${t.brd}`, background: t.card, fontSize: 22, fontWeight: 700, color: t.tx, cursor: "pointer" }}&gt;+&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;Btn t={t} onClick={next} disabled={v === 0}&gt;Ver mi diagnóstico completo →&lt;/Btn&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>);</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">// ─── SCREEN 7: EMAIL GATE ───</p>
+<p class="p1">const S7 = ({ d, setD, t, next }) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const lostNS = d.consultas * (d.noshow / 10) * d.ticket;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const lostF = d.leadsFrios * d.ticket * 0.6;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const totalM = lostNS + lostF;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const recoverable = totalM * 0.65;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const valid = d.email &amp;&amp; d.email.includes("@") &amp;&amp; d.nombre;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return (</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div style={{ minHeight: "70vh", display: "flex", flexDirection: "column", justifyContent: "center" }}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;Card t={t} style={{ textAlign: "center", padding: "36px 24px", border: `1px solid ${t.greenBrd}` }}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style={{ fontSize: 48, marginBottom: 12 }}&gt;🚀&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2 style={{ fontSize: 22, fontWeight: 800, color: t.tx, margin: "0 0 12px", lineHeight: 1.3 }}&gt;Tu clínica pierde {fmt(totalM)}/mes&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p style={{ fontSize: 15, color: t.tx2, margin: "0 0 20px", lineHeight: 1.6 }}&gt;¿Qué pasaría si implementas estrategias altamente efectivas como las de nuestros casos de éxito?&lt;/p&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style={{ background: t.greenBg, borderRadius: 14, padding: "24px 20px", border: `1px solid ${t.greenBrd}`, marginBottom: 20 }}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p style={{ fontSize: 12, fontWeight: 700, letterSpacing: 1.5, color: t.green, textTransform: "uppercase", margin: "0 0 8px" }}&gt;Potencial de recuperación con precobro&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div style={{ position: "relative", height: 40, borderRadius: 10, background: t.brd, overflow: "hidden", marginBottom: 12 }}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: "65%", background: "linear-gradient(90deg, #22c55e, #10b981)", borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center" }}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;span style={{ fontSize: 14, fontWeight: 800, color: "#fff" }}&gt;{fmt(recoverable)}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p style={{ fontSize: 14, color: t.tx2, margin: "0 0 4px" }}&gt;De los &lt;strong style={{ color: t.red }}&gt;{fmt(totalM)}&lt;/strong&gt; que hoy se pierden, podrías recuperar&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p style={{ fontSize: 32, fontWeight: 900, color: t.green, margin: "4px 0 0" }}&gt;{fmt(recoverable)}&lt;span style={{ fontSize: 14, fontWeight: 500, color: t.tx3 }}&gt;/mes&lt;/span&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style={{ background: `${t.accent}08`, borderRadius: 10, padding: "16px", marginBottom: 24, textAlign: "left" }}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p style={{ fontSize: 13, fontWeight: 700, color: t.tx, margin: "0 0 10px" }}&gt;🔓 Descubre las 5 estrategias para recuperarlo:&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{["Precobro sin fricción con preparación del paciente", "Reducción de no-shows con protocolo de confirmación", "Reactivación de leads fríos con seguimiento inteligente", "Optimización del flujo de agendamiento", "Script de manejo de objeciones para tu equipo"].map((s, i) =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div key={i} style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6 }}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div style={{ width: 20, height: 20, borderRadius: 6, background: t.brd, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 10, color: t.tx3, fontWeight: 700, flexShrink: 0 }}&gt;{i + 1}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;span style={{ fontSize: 13, color: t.tx2, filter: i &gt; 1 ? "blur(3px)" : "none", userSelect: i &gt; 1 ? "none" : "auto" }}&gt;{s}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>))}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p style={{ fontSize: 12, color: t.tx3, margin: "10px 0 0", fontStyle: "italic" }}&gt;👆 Ingresa tus datos para desbloquear el diagnóstico completo&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style={{ textAlign: "left" }}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label style={{ fontSize: 13, fontWeight: 600, color: t.tx2, display: "block", marginBottom: 6 }}&gt;Tu nombre&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;input type="text" value={d.nombre || ""} onChange={e =&gt; setD({ ...d, nombre: e.target.value })} placeholder="Ej: Dr. Andrea Muñoz"</p>
+<p class="p1"><span class="Apple-converted-space">            </span>style={{ width: "100%", border: `2px solid ${t.brd}`, borderRadius: 10, padding: "14px 16px", fontSize: 15, color: t.tx, background: t.inputBg, outline: "none", marginBottom: 16, boxSizing: "border-box" }} /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label style={{ fontSize: 13, fontWeight: 600, color: t.tx2, display: "block", marginBottom: 6 }}&gt;Email de tu clínica&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;input type="email" value={d.email || ""} onChange={e =&gt; setD({ ...d, email: e.target.value })} placeholder="clinica@ejemplo.cl"</p>
+<p class="p1"><span class="Apple-converted-space">            </span>style={{ width: "100%", border: `2px solid ${t.brd}`, borderRadius: 10, padding: "14px 16px", fontSize: 15, color: t.tx, background: t.inputBg, outline: "none", marginBottom: 16, boxSizing: "border-box" }} /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label style={{ fontSize: 13, fontWeight: 600, color: t.tx2, display: "block", marginBottom: 6 }}&gt;Nombre de tu clínica &lt;span style={{ color: t.tx3, fontWeight: 400 }}&gt;(opcional)&lt;/span&gt;&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;input type="text" value={d.clinica || ""} onChange={e =&gt; setD({ ...d, clinica: e.target.value })} placeholder="Ej: Clínica Dental Sonríe"</p>
+<p class="p1"><span class="Apple-converted-space">            </span>style={{ width: "100%", border: `2px solid ${t.brd}`, borderRadius: 10, padding: "14px 16px", fontSize: 15, color: t.tx, background: t.inputBg, outline: "none", marginBottom: 4, boxSizing: "border-box" }} /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p style={{ fontSize: 11, color: t.tx3, margin: "16px 0 0" }}&gt;🔒 No spam. Solo tu diagnóstico + las 5 estrategias personalizadas.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/Card&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;Btn t={t} onClick={next} disabled={!valid}&gt;Desbloquear las 5 estrategias →&lt;/Btn&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>);</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">// ─── SCREEN 8: FULL RESULTS ───</p>
+<p class="p1">const diagP = {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>never: { tag: "La clínica que aún no lo intenta", icon: "🔍", color: "#3b82f6", msg: "Tu clínica tiene una oportunidad enorme sin explotar. La mayoría de clínicas que nunca han precobrado descubren que el problema no era el paciente — es que nunca existió el contexto adecuado para hacerlo." },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>failed: { tag: "La clínica que lo intentó y lo dejó", icon: "🔄", color: "#f59e0b", msg: "Lo intentaste, generó fricción y concluiste que \"acá no funciona\". Pero el paciente no dijo que no al pago — dijo que no al contexto. El problema no fue el precobro, fue el momento y la preparación." },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>friction: { tag: "La clínica que precobra con fricción", icon: "⚡", color: "#10b981", msg: "Ya precobras, lo cual te pone por delante del 80% de clínicas. Pero si hay fricción, silencios o \"lo pienso\", es señal de que el paciente no está siendo preparado antes de la propuesta de pago." }</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">const S8 = ({ d, t }) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const lostNS = d.consultas * (d.noshow / 10) * d.ticket;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const lostF = d.leadsFrios * d.ticket * 0.6;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const totalM = lostNS + lostF;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const totalA = totalM * 12;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const prof = diagP[d.precobro] || diagP.never;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const pNS = totalM &gt; 0 ? (lostNS / totalM) * 100 : 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const pF = totalM &gt; 0 ? (lostF / totalM) * 100 : 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const scenarios = [</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{ label: "Conservador", desc: "Si el precobro arranca lento", pct: 25, color: "#86efac" },</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{ label: "Moderado", desc: "Implementación sólida", pct: 50, color: "#34d399" },</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{ label: "Optimista", desc: "Como nuestros clientes top", pct: 75, color: "#10b981" }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const waMsg = encodeURIComponent(`Hola Benjamín, soy ${d.nombre || ""}${d.clinica ? " de " + d.clinica : ""}. Quiero la auditoría y recuperar la plata que estoy perdiendo por no hacer precobro.`);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const waLink = `https://wa.me/56958967887?text=${waMsg}`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const nombre = d.nombre ? d.nombre.split(" ")[0] : "";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>return (</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{/* GREETING */}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{nombre &amp;&amp; &lt;p style={{ fontSize: 16, fontWeight: 600, color: t.tx2, margin: "0 0 16px" }}&gt;{nombre}, este es el diagnóstico de {d.clinica || "tu clínica"}:&lt;/p&gt;}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>{/* BIG LOSS */}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;Card t={t} style={{ textAlign: "center", padding: "36px 28px" }}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p style={{ fontSize: 14, color: t.tx2, margin: "0 0 8px", fontWeight: 500 }}&gt;Tu clínica está perdiendo aproximadamente&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style={{ fontSize: 48, fontWeight: 900, color: t.red, lineHeight: 1.1, marginBottom: 4 }}&gt;&lt;AnimNum val={totalM} /&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p style={{ fontSize: 15, color: t.tx2, margin: "0 0 20px" }}&gt;cada mes&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style={{ background: t.redBg, borderRadius: 12, padding: "20px", border: `1px solid ${t.red}25` }}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p style={{ fontSize: 13, color: t.tx3, margin: "0 0 4px" }}&gt;Eso es al año&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div style={{ fontSize: 40, fontWeight: 900, color: t.red, lineHeight: 1 }}&gt;&lt;AnimNum val={totalA} dur={1800} /&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p style={{ fontSize: 13, color: t.tx3, margin: "8px 0 0" }}&gt;en ingresos que se van a tu competencia&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/Card&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>{/* BREAKDOWN */}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;Card t={t}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h3 style={{ fontSize: 16, fontWeight: 700, color: t.tx, margin: "0 0 20px" }}&gt;¿De dónde viene la pérdida?&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{[{ label: `No-shows (${d.noshow} de cada 10)`, val: lostNS, p: pNS, c: "#ef4444" }, { label: `Leads fríos (${d.leadsFrios} el último mes)`, val: lostF, p: pF, c: "#f59e0b" }].map((b, i) =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div key={i} style={{ marginBottom: 16 }}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, color: t.tx2, marginBottom: 6 }}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;span&gt;{b.label}&lt;/span&gt;&lt;span style={{ fontWeight: 700, color: t.tx }}&gt;{fmt(b.val)}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style={{ background: t.brd, borderRadius: 8, height: 10, overflow: "hidden" }}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div style={{ width: `${Math.min(b.p, 100)}%`, height: "100%", background: b.c, borderRadius: 8, transition: "width 1.2s ease" }} /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>))}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style={{ background: t.redBg, borderRadius: 10, padding: "14px 16px", marginTop: 8 }}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div style={{ display: "flex", justifyContent: "space-between" }}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span style={{ fontSize: 14, fontWeight: 700, color: t.tx }}&gt;Pérdida total mensual&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span style={{ fontSize: 18, fontWeight: 900, color: t.red }}&gt;{fmt(totalM)}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/Card&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>{/* DIAGNOSIS */}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;Card t={t} style={{ border: `2px solid ${prof.color}30` }}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 14 }}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span style={{ fontSize: 28 }}&gt;{prof.icon}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style={{ fontSize: 11, fontWeight: 700, letterSpacing: 1.5, color: prof.color, textTransform: "uppercase" }}&gt;Tu diagnóstico&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style={{ fontSize: 18, fontWeight: 800, color: t.tx }}&gt;{prof.tag}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p style={{ fontSize: 14, color: t.tx2, lineHeight: 1.7, margin: 0 }}&gt;{prof.msg}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{d.precobroSub &amp;&amp; (</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div style={{ marginTop: 14, background: `${prof.color}10`, borderLeft: `3px solid ${prof.color}`, padding: "10px 14px", borderRadius: "0 8px 8px 0" }}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p style={{ fontSize: 12, color: t.tx3, margin: "0 0 2px" }}&gt;Tú mencionaste:&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p style={{ fontSize: 13, fontWeight: 600, color: t.tx, margin: 0 }}&gt;"{d.precobroSub}"&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>)}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/Card&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>{/* RECOVERY SCENARIOS */}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;Card t={t} style={{ background: t.greenBg, border: `1px solid ${t.greenBrd}` }}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p style={{ fontSize: 11, fontWeight: 700, letterSpacing: 2, color: t.green, textTransform: "uppercase", margin: "0 0 4px" }}&gt;💰 Potencial de recuperación&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p style={{ fontSize: 14, color: t.tx2, margin: "0 0 6px" }}&gt;Basado en resultados reales de clientes, con tus números:&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p style={{ fontSize: 12, color: t.tx3, margin: "0 0 20px", fontStyle: "italic" }}&gt;Calculado sobre la tasa de recuperación promedio de clínicas que implementaron precobro con Benjamín&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style={{ display: "flex", flexDirection: "column", gap: 12 }}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{scenarios.map((r, i) =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div key={i} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "14px 16px", borderRadius: 10, background: t.card, border: `1px solid ${t.brd}` }}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style={{ fontSize: 14, fontWeight: 700, color: t.tx }}&gt;{r.label}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style={{ fontSize: 12, color: t.tx3 }}&gt;{r.desc}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div style={{ textAlign: "right" }}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style={{ fontSize: 20, fontWeight: 900, color: r.color }}&gt;{fmt(totalM * r.pct / 100)}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style={{ fontSize: 11, color: t.tx3 }}&gt;/mes recuperados&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>))}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p style={{ fontSize: 12, color: t.tx3, margin: "14px 0 0", fontStyle: "italic" }}&gt;⚠️ Pero ojo: para recuperarlo, hay que hacerlo bien.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/Card&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>{/* SOCIAL PROOF */}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;Card t={t} style={{ padding: "24px" }}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p style={{ fontSize: 11, fontWeight: 700, letterSpacing: 2, color: t.accent, textTransform: "uppercase", margin: "0 0 16px" }}&gt;Casos reales&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{[</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{ name: "Clínica Dental Providencia", quote: "Pasamos de 4 no-shows diarios a menos de 1 en 6 semanas. El precobro ya no genera fricción — los pacientes lo ven como algo normal.", metric: "92% reducción en no-shows" },</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{ name: "OdontoSalud Viña del Mar", quote: "Recuperamos casi $2M mensuales que perdíamos en leads fríos. El cambio fue en el proceso, no en el mensaje.", metric: "+$1.8M/mes recuperados" }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>].map((c, i) =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div key={i} style={{ padding: "16px", background: t.bg, borderRadius: 10, marginBottom: i === 0 ? 10 : 0, border: `1px solid ${t.brd}` }}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p style={{ fontSize: 13, color: t.tx2, lineHeight: 1.6, margin: "0 0 10px", fontStyle: "italic" }}&gt;"{c.quote}"&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;span style={{ fontSize: 12, fontWeight: 600, color: t.tx }}&gt;{c.name}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;span style={{ fontSize: 11, fontWeight: 700, color: t.green, background: `${t.green}15`, padding: "4px 8px", borderRadius: 6 }}&gt;{c.metric}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>))}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/Card&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>{/* EDUCATIONAL BRIDGE */}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div style={{ background: t.darkPanel, borderRadius: 16, padding: "28px", marginBottom: 20, color: "#e2e8f0" }}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p style={{ fontSize: 13, fontWeight: 700, letterSpacing: 1.5, color: "#38bdf8", textTransform: "uppercase", margin: "0 0 16px" }}&gt;¿Por qué no funciona "simplemente cobrar"?&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p style={{ fontSize: 15, lineHeight: 1.8, margin: "0 0 16px" }}&gt;El paciente &lt;strong style={{ color: "#fff" }}&gt;no dice que no al pago&lt;/strong&gt;. Dice que no al &lt;strong style={{ color: "#38bdf8" }}&gt;contexto&lt;/strong&gt;.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p style={{ fontSize: 14, lineHeight: 1.7, margin: "0 0 16px", color: "#94a3b8" }}&gt;Primero se entiende al lead. Después se habla de dinero. Si todavía está confundido, tiene miedo o no entiende qué necesita, cualquier intento de cobro se siente como presión.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p style={{ fontSize: 14, lineHeight: 1.7, margin: "0 0 16px", color: "#94a3b8" }}&gt;El precobro funciona cuando el paciente ya expresó su problema, hizo preguntas y entendió qué va a pasar. En ese punto, el pago no sorprende, no molesta y no se discute.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p style={{ fontSize: 15, fontWeight: 700, color: "#fff", margin: "0 0 16px" }}&gt;Parece lógico. Parece normal. Parece profesional.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style={{ borderTop: "1px solid rgba(255,255,255,0.1)", paddingTop: 16 }}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p style={{ fontSize: 13, color: "#94a3b8", margin: 0 }}&gt;Las clínicas que mejor precobran no son las más duras — &lt;strong style={{ color: "#38bdf8" }}&gt;son las que mejor preparan al paciente&lt;/strong&gt;. Y eso es exactamente lo que se puede implementar en tu clínica.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>{/* CTA */}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;Card t={t} style={{ textAlign: "center", padding: "36px 28px" }}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p style={{ fontSize: 22, fontWeight: 800, color: t.tx, margin: "0 0 8px" }}&gt;¿Quieres recuperar esa plata?&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p style={{ fontSize: 14, color: t.tx2, margin: "0 0 8px", lineHeight: 1.6 }}&gt;Agenda una auditoría gratuita de 30 minutos con Benjamín. Analizamos tu proceso actual y te mostramos exactamente dónde está la fuga.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style={{ display: "flex", gap: 6, justifyContent: "center", flexWrap: "wrap", marginBottom: 24 }}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{["Sin compromiso", "30 min", "100% personalizado"].map((t2, i) =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span key={i} style={{ fontSize: 11, fontWeight: 600, color: t.green, background: `${t.green}12`, padding: "4px 10px", borderRadius: 20 }}&gt;✓ {t2}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>))}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;Btn t={t} green href={waLink} full&gt;💬 Hablar con Benjamín por WhatsApp&lt;/Btn&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style={{ margin: "16px 0", display: "flex", alignItems: "center", gap: 12 }}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div style={{ flex: 1, height: 1, background: t.brd }} /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span style={{ fontSize: 12, color: t.tx3 }}&gt;o si prefieres&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div style={{ flex: 1, height: 1, background: t.brd }} /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;Btn t={t} secondary onClick={() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const mailTo = `mailto:?subject=Mi diagnóstico de precobro&amp;body=Mi clínica está perdiendo ${fmt(totalM)} al mes. Diagnóstico: ${prof.tag}. Contactar a Benjamín Navarrete para auditoría.`;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>window.open(mailTo);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}} full&gt;📩 Enviarme este diagnóstico por email&lt;/Btn&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/Card&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>{/* FOOTER */}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div style={{ textAlign: "center", paddingTop: 16, paddingBottom: 20 }}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p style={{ fontSize: 11, fontWeight: 700, letterSpacing: 2, color: t.tx3, textTransform: "uppercase", margin: 0 }}&gt;Benjamín Navarrete&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p style={{ fontSize: 12, color: t.tx3, margin: "4px 0 0" }}&gt;Ventas y Marketing Dental&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>);</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">// ─── APP ───</p>
+<p class="p1">export default function App() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const [step, setStep] = useState(0);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const [dark, setDark] = useState(false);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const [d, setD] = useState({ consultas: 80, noshow: 0, ticket: 0, precobro: "", precobroSub: "", leadsFrios: 0, nombre: "", email: "", clinica: "" });</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const t = dark ? TH.dark : TH.light;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const next = () =&gt; setStep(s =&gt; s + 1);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const back = () =&gt; setStep(s =&gt; Math.max(0, s - 1));</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>useEffect(() =&gt; { window.scrollTo({ top: 0, behavior: "smooth" }); }, [step]);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const screens = [</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;S0 t={t} next={next} /&gt;,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;S1 d={d} setD={setD} t={t} next={next} /&gt;,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;S2 d={d} setD={setD} t={t} next={next} /&gt;,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;S3 d={d} setD={setD} t={t} next={next} /&gt;,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;S4 d={d} t={t} next={next} /&gt;,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;S5 d={d} setD={setD} t={t} next={next} /&gt;,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;S6 d={d} setD={setD} t={t} next={next} /&gt;,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;S7 d={d} setD={setD} t={t} next={next} /&gt;,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;S8 d={d} t={t} /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>return (</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;Wrap t={t} step={step} total={7} dark={dark} toggleDark={() =&gt; setDark(!dark)} onBack={back} showBack={step &gt; 0 &amp;&amp; step &lt; 8}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{screens[step]}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/Wrap&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>);</p>
+<p class="p1">}</p>
+</body>
+</html>
